@@ -317,6 +317,19 @@ footer{border-top:1px solid var(--line);padding:48px 0 42px;background:rgba(6,3,
 
 
 @media(max-width:940px){.hero h1{font-size:min(9.8vw,5.6rem)}}
+
+#privacyPage{position:fixed;inset:0;z-index:2000;background:var(--deep);overflow-y:auto;display:none;line-height:1.7}
+#privacyPage::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 560px at 85% -8%,rgba(109,40,217,.38),transparent 62%),radial-gradient(700px 500px at -8% 60%,rgba(245,199,126,.07),transparent 62%)}
+body.priv #privacyPage{display:block}
+body.priv{overflow:hidden}
+#privacyPage .pin{max-width:720px;margin:0 auto;padding:44px 22px 80px}
+#privacyPage a{color:var(--rose2);text-decoration:underline;text-underline-offset:3px}
+#privacyPage .back{display:inline-block;margin-bottom:34px}
+#privacyPage h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,8vw,4rem);line-height:1.05;letter-spacing:-.015em;margin-bottom:6px}
+#privacyPage .upd{color:var(--muted);margin-bottom:12px}
+#privacyPage h2{font-family:var(--sans);color:var(--gold);font-size:1.12rem;font-weight:600;letter-spacing:0;margin:34px 0 8px;line-height:1.4}
+#privacyPage p,#privacyPage li{color:var(--muted)}
+#privacyPage ul{padding-left:20px}
 .photo img{object-position:50% 30%}
 .av img{object-position:50% 27%}
 .numpill{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;padding:10px 18px;border-radius:980px;border:1px solid var(--line);background:rgba(233,213,255,.08);font-size:.95rem;color:var(--muted)}
@@ -480,11 +493,48 @@ footer{border-top:1px solid var(--line);padding:48px 0 42px;background:rgba(6,3,
   <div class="container">
     <div class="foot">
       <div><div class="logo"><span class="av"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-photo="1" alt=""></span>Mubashira Maldar</div><p>Digital skills for women, step by step.</p></div>
-      <div class="soc"><a href="tel:+918088449193">+91 80884 49193</a><a href="privacy.html">Privacy Policy</a></div>
+      <div class="soc"><a href="tel:+918088449193">+91 80884 49193</a><a href="#privacy">Privacy Policy</a></div>
     </div>
     <div class="legal">© 2026 Mubashira Maldar. All rights reserved. Powered by AdDestini. This page is for education and information only. We do not promise or guarantee any job, income or specific outcome. Results depend on individual effort, skills and circumstances. This site is not part of, or endorsed by, Meta Platforms, Inc., Facebook, Instagram or WhatsApp.</div>
   </div>
 </footer>
+
+<div id="privacyPage" role="document" aria-label="Privacy Policy"><div class="pin">
+  <a class="back" href="#top" id="privBack">← Back to the main page</a>
+  <h1>Privacy Policy</h1>
+  <p class="upd">Last updated: 27 December 2026</p>
+
+  <h2>Who we are</h2>
+  <p>This page is run by Mubashira Maldar. You can reach us on phone or WhatsApp at <a href="tel:+918088449193">+91 80884 49193</a>.</p>
+
+  <h2>What we collect</h2>
+  <p>Only what you submit in our form: your name, WhatsApp number, age, profession, and your confirmation that you are a woman aged 18 or above. We also record which button on the page you used.</p>
+
+  <h2>Why we use it</h2>
+  <ul>
+    <li>To reply to you on WhatsApp and share the next steps</li>
+    <li>To send you guidance and updates about our learning community and programmes</li>
+    <li>To understand who visits and improve this page</li>
+  </ul>
+
+  <h2>Your consent and how to stop</h2>
+  <p>We contact you because you ticked the consent box and sent the form. You can withdraw at any time: reply STOP on WhatsApp and we will stop messaging you.</p>
+
+  <h2>Who can see it</h2>
+  <p>We do not sell your information. It is stored in the tools we use to work, such as Google Sheets and WhatsApp, and is seen only by our team.</p>
+
+  <h2>Cookies and advertising</h2>
+  <p>This site uses the Meta Pixel to measure how our ads and this page perform. It may use cookies and share activity, such as page views and form submissions, with Meta. You can limit this in your Facebook or Instagram ad settings, or in your browser. Fonts are loaded from Google.</p>
+
+  <h2>Age</h2>
+  <p>This community is for people aged 18 and above. We do not knowingly collect details from anyone younger. If this has happened, message us and we will delete them.</p>
+
+  <h2>See, correct or delete your details</h2>
+  <p>Message us on the number above and tell us what you need. We will act on it.</p>
+
+  <h2>Disclaimer</h2>
+  <p>Our content is for education only. We do not guarantee any job, income or result. This site is not part of, or endorsed by, Meta Platforms, Inc., Facebook, Instagram or WhatsApp.</p>
+</div></div>
 
 <div class="sticky" id="sticky"><span class="av"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-photo="1" alt=""></span><button class="btn open-any" data-source="Sticky Bar">Join the community</button></div>
 
@@ -508,7 +558,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 42px;background:rgba(6,3,
         <label><input type="radio" name="prof" value="Working Professional"><span>Working woman</span></label>
         <label><input type="radio" name="prof" value="Other"><span>Other</span></label>
       </div><div class="err">Please choose one</div></fieldset>
-      <div class="f"><label class="agree"><input type="checkbox" id="i_ok"><span>I am a woman aged 18 or above, and I agree to be contacted on WhatsApp. <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></span></label><div class="err">Please tick this box to continue</div></div>
+      <div class="f"><label class="agree"><input type="checkbox" id="i_ok"><span>I am a woman aged 18 or above, and I agree to be contacted on WhatsApp. <a href="#privacy" target="_blank" rel="noopener">Privacy Policy</a></span></label><div class="err">Please tick this box to continue</div></div>
       <button type="submit" class="btn" style="width:100%;margin-top:4px">Continue on WhatsApp</button>
     </form>
   </div>
@@ -579,6 +629,12 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(
 
 $$('.q button').forEach(b=>b.onclick=()=>{const q=b.parentElement,was=q.classList.contains('open');$$('.q.open').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});if(!was){q.classList.add('open');b.setAttribute('aria-expanded','true')}});
 
+
+
+/* privacy policy: opens as its own full page at #privacy */
+function route(){document.body.classList.toggle('priv',location.hash==='#privacy');if(location.hash==='#privacy')document.getElementById('privacyPage').scrollTop=0}
+addEventListener('hashchange',route);route();
+document.getElementById('privBack').addEventListener('click',e=>{e.preventDefault();if(history.length>1&&document.referrer===''&&history.state===null){}history.pushState(null,'',location.pathname+location.search);route();scrollTo(0,0)});
 
 /* form */
 const bd=$('#bd'),fm=$('#fm'),form=$('#form'),src=$('#src'),formView=$('#formView'),okView=$('#okView');
