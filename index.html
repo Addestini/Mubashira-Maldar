@@ -347,7 +347,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 42px;background:rgba(6,3,
 
 <nav id="nav" aria-label="Main"><div class="container nav-in">
   <a class="logo" href="#top"><span class="av"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-photo="1" alt=""></span>Mubashira Maldar</a>
-  <div class="pillnav" id="pillnav"><a href="#top">Home</a><a href="#audience">Who it's for</a><a href="#roadmap">Roadmap</a><a href="#mentor">Mentor</a><a href="#stories">Stories</a><a href="#faq">FAQ</a></div>
+  <div class="pillnav" id="pillnav"><a href="#top">Home</a><a href="#audience">Who it's for</a><a href="#roadmap">Roadmap</a><a href="#mentor">Mentor</a><a href="#faq">FAQ</a></div>
   <button class="btn sm open-any" data-source="Navbar"><span>Join<span class="x2"> the community</span></span></button>
 </div><div class="prog" id="prog"></div></nav>
 
@@ -446,18 +446,6 @@ footer{border-top:1px solid var(--line);padding:48px 0 42px;background:rgba(6,3,
   </div>
 </section>
 
-<section class="light" id="stories" data-nav>
-  <div class="container center">
-    <span class="eyebrow rv">Community feedback</span>
-    <h2 class="rv" style="--d:.08s">Hear it from <em>the women here.</em></h2>
-    <p class="sub rv" style="--d:.16s">In their own words. Tap a message to see it full size.</p>
-  </div>
-  <div class="stage" id="stage" role="group" aria-label="Community feedback"></div>
-  <div class="container center">
-    <div class="ctl"><button class="ar" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><div class="dots" id="cdots"></div><button class="ar" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
-    <p class="note">These are personal experiences. Every person's experience is different and no result is guaranteed.</p>
-  </div>
-</section>
 
 <section id="faq" data-nav>
   <div class="container">
@@ -500,7 +488,6 @@ footer{border-top:1px solid var(--line);padding:48px 0 42px;background:rgba(6,3,
 
 <div class="sticky" id="sticky"><span class="av"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-photo="1" alt=""></span><button class="btn open-any" data-source="Sticky Bar">Join the community</button></div>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Feedback"><button class="xb" aria-label="Close">×</button><div id="lbin"></div></div>
 
 
 <div class="bd" id="bd"></div>
@@ -541,14 +528,6 @@ document.querySelectorAll('img[data-photo]').forEach(i=>i.src=PHOTO_SRC);
 const SHEET_URL="https://script.google.com/macros/s/AKfycbxx7h0tlhM7eIO6R9UbJtx8pv14kaOw-FFtpTFF1LtzYtqKzG7sK3kntQAAxS7XkZNO/exec";
 const WA_NUMBER="918088449193";      /* WhatsApp leads come to this number */
 const CLIENT="Mubashira-Maldar";     /* shows in the "source" column of the Google Sheet */
-const SHOTS=[
-  "https://i.ibb.co/wrFxyYB4/Whats-App-Image-2026-10-21-at-5-34-34-PM-1.jpg",
-  "https://i.ibb.co/b8f69j4/Whats-App-Image-2026-10-21-at-5-34-34-PM.jpg",
-  "https://i.ibb.co/vC50kCk6/Whats-App-Image-2026-10-21-at-5-34-33-PM-2.jpg",
-  "https://i.ibb.co/3yV8YXSV/Whats-App-Image-2026-10-21-at-5-34-33-PM-1.jpg",
-  "https://i.ibb.co/93GhH522/Whats-App-Image-2026-10-21-at-5-34-33-PM.jpg",
-  "https://i.ibb.co/XZVwpGdT/Whats-App-Image-2026-10-21-at-5-34-32-PM-1.jpg"
-];
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -564,36 +543,6 @@ let back=null;
   },3000);
 })();
 
-/* feedback carousel */
-const lb=$('#lb'),lbin=$('#lbin');
-function openShot(src){back=document.activeElement;lbin.innerHTML='';const im=new Image();im.src=src;im.alt='Feedback';lbin.appendChild(im);lb.classList.add('show');document.body.style.overflow='hidden'}
-function closeShot(){if(!lb.classList.contains('show'))return;lb.classList.remove('show');lbin.innerHTML='';document.body.style.overflow='';if(back)back.focus({preventScroll:true})}
-lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('button'))closeShot()});
-(function(){
-  const stage=$('#stage'),dots=$('#cdots'),N=SHOTS.length;let cur=0,seen=false,hold=0,x0=null,moved=false;
-  const cards=SHOTS.map((src,i)=>{
-    const b=document.createElement('button');b.type='button';b.className='story shine';b.setAttribute('aria-label','Open feedback '+(i+1));
-    b.innerHTML='<span class="edge"></span><span class="in"><img class="shot" src="'+src+'" alt="" loading="lazy" draggable="false"></span>';
-    b.addEventListener('click',()=>{if(moved)return;if(i!==cur){go(i);return}openShot(src)});
-    stage.appendChild(b);dots.appendChild(document.createElement('i'));return b;
-  });
-  function draw(){
-    cards.forEach((c,i)=>{
-      let o=mod(i-cur,N);if(o>N/2)o-=N;const a=Math.abs(o);
-      c.style.transform='translateX('+o*66+'%) translateZ('+(-a*150)+'px) rotateY('+(-o*24)+'deg)';
-      c.style.opacity=a>2?0:1;c.style.filter=a?'brightness('+(1-a*.07)+')':'';c.style.zIndex=10-a;c.style.pointerEvents=a>2?'none':'';c.tabIndex=a?-1:0;c.classList.toggle('c',!a);
-    });
-    [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
-  }
-  function go(i,auto){cur=mod(i,N);if(!auto)hold=Date.now()+9000;draw()}
-  $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
-  stage.addEventListener('pointerdown',e=>{x0=e.clientX;moved=false});
-  addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>36){moved=true;go(cur+(d<0?1:-1));setTimeout(()=>moved=false,60)}});
-  addEventListener('pointercancel',()=>{x0=null});
-  new IntersectionObserver(es=>{seen=es[0].isIntersecting},{threshold:.3}).observe(stage);
-  if(!reduce)setInterval(()=>{if(seen&&Date.now()>hold&&!document.hidden&&!$('.lb.show,.modal.show')&&!stage.matches(':hover'))go(cur+1,true)},4200);
-  draw();
-})();
 
 /* words light up while scrolling */
 const scrubs=$$('.scrub').map(el=>{const w=el.textContent.trim().split(/\s+/);el.textContent='';return{el,shown:-1,sp:w.map(t=>{const s=document.createElement('span');s.className='w';s.textContent=t+' ';el.appendChild(s);return s})}});
@@ -637,7 +586,7 @@ function openForm(s){back=document.activeElement;src.value=s||'Website';formView
 function closeForm(){if(!fm.classList.contains('show'))return;bd.classList.remove('show');fm.classList.remove('show');document.body.style.overflow='';if(back)back.focus({preventScroll:true})}
 document.addEventListener('click',e=>{const t=e.target.closest('.open-any');if(t)openForm(t.dataset.source)});
 $('#fx').onclick=closeForm;bd.onclick=closeForm;
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeForm();closeShot()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeForm()}});
 
 function bad(sel,b){$(sel).closest('.f').classList.toggle('bad',b);return !b}
 form.addEventListener('input',e=>{const f=e.target.closest('.f');if(f)f.classList.remove('bad')});
